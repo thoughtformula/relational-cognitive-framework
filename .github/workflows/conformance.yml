@@ -1,0 +1,30 @@
+name: RCF reference conformance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Standard-library regression suite
+        run: python -m unittest discover -s tests -v
+      - name: Validate 0.2 garden exchange
+        run: python -m reference.rcf validate examples/garden.json --json
+      - name: Validate 0.3 dynamics exchange
+        run: python -m reference.rcf validate examples/dynamics.json --json
+      - name: Preserve bounded 0.3 checker
+        run: python tools/check_dynamics.py examples/dynamics.json

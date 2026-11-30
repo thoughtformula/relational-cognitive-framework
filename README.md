@@ -1,8 +1,10 @@
 # Relational Cognitive Framework (RCF)
 ## Formal Ontology and Computational Architecture
-**Version:** 0.3.0 — formal dynamics and cognitive operations
+**Version:** 0.4.0 — Python reference implementation and conformance tests
 
 The four companion essays establish the conceptual foundation. Version 0.2.0 introduced language-independent domain records; **0.3.0** adds [formal dynamics](specification/dynamics.md), [cognitive strategies](specification/strategies.md), [deliberation](specification/deliberation.md), [concurrency](specification/concurrency.md), and [behavioral conformance](specification/conformance-0.3.md). The [0.2 exchange](examples/garden.json) remains valid, and the new [0.3 example](examples/dynamics.json) demonstrates belief revision, action receipts, and stale concurrent requests. The normative specification takes precedence over illustrative prose and historical Python snippets.
+
+RCF **0.4.0** adds a [standard-library Python reference implementation](reference/README.md), a [machine-readable validator](reference/rcf/validation.py), [bounded in-memory dynamics](reference/rcf/runtime.py), executable tests and [GitHub CI](.github/workflows/conformance.yml). The exchange formats remain **0.2.0** and **0.3.0**; 0.4.0 names the implementation milestone, not a new wire format. Format acceptance is not evidence of real-world truth or authorization.
 
 ### Companion essays
 
@@ -168,7 +170,7 @@ Each proposition needs an operational benchmark, baseline, and falsification cri
 
 **0.3 — Formal dynamics:** transition, revision, deliberation, authorization, feedback and concurrent operations; normative 0.3 specification established.
 
-**0.4 — Reference implementation:** executable conformance tests and a minimal implementation.
+**0.4 — Reference implementation:** standard-library validator, bounded simulated dynamics, regression/conformance tests and CI (implemented).
 
 **0.5 — Multi-agent cognition:** communication, shared contexts, authority, negotiation and collective agency.
 
