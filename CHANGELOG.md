@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — Python reference implementation and conformance tests
+
+- Adds a dependency-free validator for RCF 0.2 and 0.3 exchanges with strict JSON parsing, typed references, temporal and cross-domain checks, and explicit `valid`/`invalid`/`unsupported`/`unverified` findings.
+- Adds a bounded, in-memory simulated authority with revision checks, independent grantor trust, deny precedence, idempotency, fail-closed constraint evaluation, and atomic effect application.
+- Adds a demonstrative append-only ordinal belief-revision policy; preserves the 0.3 dynamics checker as a compatible command with its original regression tests.
+- Adds reference documentation, an expanded 58-test suite and CI across supported Python releases. No repository-management scripts.
+
+
 ## 0.3.0 — Formal dynamics and cognitive operations
 
 - Defines agent-specific decision contexts, strategy executions and explicit deliberation outcomes.
